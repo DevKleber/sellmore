@@ -524,6 +524,10 @@ export class SellMoreComponent implements OnInit {
 			.join('');
 	}
 
+	irParaOTopo() {
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	}
+
 	alternarBuscaNoCelular() {
 		this.buscaAbertaNoCelular = !this.buscaAbertaNoCelular;
 	}
