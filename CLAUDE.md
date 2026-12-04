@@ -103,6 +103,7 @@ A pasta `site/` é a página pública de `https://wiseller.com.br`: HTML e CSS e
 - O texto da página de dúvidas aparece duas vezes: no HTML e no bloco `application/ld+json`. Altere os dois.
 - `site/assets/img/system/wiseller.png` precisa continuar nesse caminho: o e-mail de recuperação de senha da API aponta para ele.
 - `site/.htaccess` é versionado: força `https` sem `www`, redireciona os endereços antigos da plataforma (`/login`, `/request-recover-password`, `/access_log`, `/not-found`) para `app.wiseller.com.br` e define o cache.
+- `site/googlebf911d2b6e23db90.html` é a prova de propriedade do site no Google Search Console: não apague, senão a verificação cai.
 - Página nova: crie o `.html` em `site/` e acrescente o endereço ao `site/sitemap.xml`.
 
 ## Deploy
