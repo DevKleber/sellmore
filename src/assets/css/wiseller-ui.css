@@ -1542,3 +1542,312 @@ a.ws-btn--primary:focus {
 .ws-refer .ws-brand {
 	margin-bottom: 16px;
 }
+
+/*
+ * ---------- Celular com cara de aplicativo ----------
+ * Tudo aqui vale so em tela estreita: a versao de computador nao muda.
+ * Barra de abas no rodape, janelas que sobem como telas, menus em folha e areas seguras do aparelho.
+ */
+
+.ws-tab-home,
+.ws-sheet-close {
+	display: none;
+}
+
+@media (max-width: 760px) {
+	:root {
+		--tabbar-height: 60px;
+		--tab-fab-size: 56px;
+		--safe-top: env(safe-area-inset-top, 0px);
+		--safe-bottom: env(safe-area-inset-bottom, 0px);
+		--bar-surface: color-mix(in srgb, var(--surface) 88%, transparent);
+		--bar-blur: saturate(180%) blur(18px);
+		--touch-font: 16px;
+	}
+
+	html {
+		-webkit-tap-highlight-color: transparent;
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
+	}
+
+	.ws-btn,
+	.ws-pill,
+	.btn {
+		touch-action: manipulation;
+		-webkit-user-select: none;
+		user-select: none;
+	}
+
+	.ws-btn:active,
+	.ws-pill:active,
+	.modal-footer .btn:active {
+		transform: scale(0.96);
+		transition: transform 0.08s ease-out;
+	}
+
+	.ws-topbar {
+		padding: calc(8px + var(--safe-top)) 16px 8px;
+		background: var(--bar-surface);
+		-webkit-backdrop-filter: var(--bar-blur);
+		backdrop-filter: var(--bar-blur);
+	}
+
+	/* Campo com menos de 16px faz o iPhone dar zoom ao focar. */
+	.ws-search input,
+	.modal input,
+	.modal textarea,
+	.modal select {
+		font-size: var(--touch-font) !important;
+	}
+
+	.ws-page {
+		padding-bottom: calc(var(--tabbar-height) + var(--safe-bottom) + 32px);
+	}
+
+	/* Barra de abas: os mesmos botoes do topo da pagina, presos ao rodape. */
+	.ws-pagehead__actions {
+		position: fixed;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 15;
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 0;
+		height: calc(var(--tabbar-height) + var(--safe-bottom));
+		padding: 0 4px var(--safe-bottom);
+		background: var(--bar-surface);
+		border-top: 1px solid var(--border);
+		-webkit-backdrop-filter: var(--bar-blur);
+		backdrop-filter: var(--bar-blur);
+	}
+
+	.ws-pagehead__actions > .ws-btn:not(.ws-fab) {
+		grid-row: 1;
+		flex-direction: column;
+		justify-content: center;
+		gap: 3px;
+		min-width: 0;
+		min-height: 0;
+		height: var(--tabbar-height);
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		font-size: 11px;
+		font-weight: 600;
+		line-height: 1.2;
+		color: var(--muted);
+	}
+
+	.ws-pagehead__actions > .ws-btn:not(.ws-fab) .ws-icon {
+		width: 24px;
+		height: 24px;
+	}
+
+	.ws-pagehead__actions > .ws-tab-home {
+		display: inline-flex;
+		grid-column: 1;
+		color: var(--primary-text);
+	}
+
+	.ws-pagehead__actions > .ws-btn:nth-of-type(2) {
+		grid-column: 2;
+	}
+
+	.ws-pagehead__actions > .ws-btn:nth-of-type(3) {
+		grid-column: 4;
+	}
+
+	.ws-pagehead__actions > .ws-btn:nth-of-type(4) {
+		grid-column: 5;
+	}
+
+	/* "Novo lead" vira o botao redondo no meio da barra. */
+	.ws-pagehead__actions > .ws-fab {
+		right: auto;
+		bottom: calc(var(--safe-bottom) + 14px);
+		left: 50%;
+		z-index: 16;
+		justify-content: center;
+		width: var(--tab-fab-size);
+		min-width: 0;
+		height: var(--tab-fab-size);
+		min-height: 0;
+		margin-left: calc(var(--tab-fab-size) / -2);
+		padding: 0;
+		gap: 0;
+		font-size: 0;
+		border: 4px solid var(--surface);
+		box-sizing: content-box;
+		margin-bottom: -4px;
+	}
+
+	.ws-pagehead__actions > .ws-fab .ws-icon {
+		width: 26px;
+		height: 26px;
+	}
+
+	/* Menus (conta, tres pontinhos, ordem) abrem como folha no rodape. */
+	.cdk-overlay-pane:has(.mat-mdc-menu-panel) {
+		position: fixed !important;
+		top: auto !important;
+		right: 0 !important;
+		bottom: 0 !important;
+		left: 0 !important;
+		width: 100% !important;
+		max-width: none !important;
+		transform: none !important;
+	}
+
+	.cdk-overlay-pane .mat-mdc-menu-panel {
+		width: 100%;
+		min-width: 0 !important;
+		max-width: none !important;
+		max-height: 75dvh !important;
+		padding-bottom: var(--safe-bottom);
+		border-radius: var(--radius-card) var(--radius-card) 0 0 !important;
+		animation: ws-sheet-up 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+	}
+
+	.cdk-overlay-pane .mat-mdc-menu-content {
+		padding: 8px 0 12px;
+	}
+
+	.cdk-overlay-pane .mat-mdc-menu-content::before {
+		content: '';
+		display: block;
+		width: 36px;
+		height: 4px;
+		margin: 2px auto 8px;
+		border-radius: var(--radius-pill);
+		background: var(--border);
+	}
+
+	.cdk-overlay-pane .mat-mdc-menu-item {
+		min-height: 52px;
+		padding: 0 20px;
+	}
+
+	.cdk-overlay-pane .mat-mdc-menu-item .mat-mdc-menu-item-text {
+		font-size: var(--touch-font);
+	}
+
+	.cdk-overlay-backdrop.cdk-overlay-transparent-backdrop.cdk-overlay-backdrop-showing {
+		background: var(--overlay);
+		opacity: 1;
+	}
+}
+
+@keyframes ws-sheet-up {
+	from {
+		transform: translateY(100%);
+	}
+
+	to {
+		transform: translateY(0);
+	}
+}
+
+/* Janelas ocupam a tela, sobem de baixo e tem barra de titulo e de acoes fixas. */
+@media (max-width: 550px) {
+	.modal.fade .modal-dialog {
+		transform: translate3d(0, 100%, 0);
+		transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+	}
+
+	.modal.in .modal-dialog {
+		transform: translate3d(0, 0, 0);
+	}
+
+	.modal .modal-content {
+		height: 100vh;
+		height: 100dvh;
+		min-height: 0;
+		padding-top: var(--safe-top);
+		overflow: hidden;
+	}
+
+	.modal .modal-content > .modal-header:not(.ws-call__header) {
+		display: flex;
+		flex: none;
+		align-items: center;
+		min-height: 56px;
+		padding: 10px 60px 10px 16px;
+		border-bottom: 1px solid var(--border) !important;
+	}
+
+	.modal .modal-content > .modal-header:not(.ws-call__header) .modal-title {
+		font-size: 18px;
+	}
+
+	.modal .modal-content > .modal-body {
+		flex: 1;
+		min-height: 0;
+		max-height: none !important;
+		overflow-x: hidden !important;
+		overflow-y: auto !important;
+		overscroll-behavior: contain;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.modal .modal-content > .modal-footer {
+		flex: none;
+		flex-wrap: nowrap;
+		padding: 12px 16px calc(12px + var(--safe-bottom));
+		border-top: 1px solid var(--border) !important;
+	}
+
+	.modal .modal-content > .modal-footer > .btn {
+		flex: 1;
+		min-height: 50px;
+		font-size: var(--touch-font);
+	}
+
+	.modal .ws-sheet-close {
+		display: inline-flex;
+	}
+
+	.modal .ws-modal-close,
+	.modal .ws-sheet-close {
+		position: absolute;
+		top: calc(6px + var(--safe-top));
+		right: 8px;
+		z-index: 2;
+	}
+
+	/* Com o "X" no alto, o "Fechar" do rodape sobra; rodape que so tinha ele some. */
+	.ws-sheet-close ~ .modal-footer > [data-dismiss='modal'] {
+		display: none;
+	}
+
+	.ws-sheet-close ~ .modal-footer:not(:has(> :not([data-dismiss='modal']))) {
+		display: none;
+	}
+
+	/* A ligacao tem cabecalho alto (telefones e resultado): a tela inteira rola. */
+	.modal .modal-content:has(> .ws-call__header) {
+		height: auto;
+		min-height: 100vh;
+		min-height: 100dvh;
+		overflow: visible;
+	}
+
+	.modal .modal-content:has(> .ws-call__header) > .modal-body {
+		flex: none;
+		overflow: visible !important;
+	}
+
+	/* Agenda: dias da semana pela inicial, como no calendario do aparelho. */
+	.cal-month-view .cal-header .cal-cell {
+		font-size: 0;
+		text-overflow: clip;
+	}
+
+	.cal-month-view .cal-header .cal-cell::first-letter {
+		font-size: 13px;
+		text-transform: uppercase;
+	}
+}

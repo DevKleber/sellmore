@@ -86,9 +86,13 @@
 		<div class="ws-pagehead">
 			<div>
 				<h1 class="ws-title">Referidos</h1>
-				<p class="ws-subtitle totalLead">{{statistics?.a}} referidos à contactar</p>
+				<p class="ws-subtitle totalLead">{{statistics?.a}} referidos a contatar</p>
 			</div>
 			<div class="ws-pagehead__actions">
+				<button type="button" class="ws-btn ws-tab-home" (click)="irParaOTopo()">
+					<app-icon name="home" [size]="18"></app-icon>
+					Início
+				</button>
 				<button type="button" class="ws-btn" (click)="setEvents()" data-toggle="modal"
 					data-target="#modalCalendar" matTooltip="Agenda">
 					<app-icon name="calendar" [size]="18"></app-icon>
@@ -420,6 +424,10 @@
 <div class="modal fade" id="modalStickyAdd" tabindex="-1" aria-labelledby="modalNewSticky" aria-hidden="true">
 	<div class="modal-dialog">
 		<div class="modal-content">
+			<button type="button" class="ws-btn ws-btn--quiet ws-btn--icon ws-sheet-close" data-dismiss="modal"
+				aria-label="Fechar janela">
+				<app-icon name="close"></app-icon>
+			</button>
 			<div class="modal-header">
 				<h3 class="modal-title" id="modalNewSticky">
 					<span>{{ tituloDoFormulario() }}</span>
@@ -512,6 +520,10 @@
 <div class="modal fade" id="modalPhoneNumber" tabindex="-1" aria-labelledby="modalNewPhoneNumber" aria-hidden="true">
 	<div class="modal-dialog">
 		<div class="modal-content">
+			<button type="button" class="ws-btn ws-btn--quiet ws-btn--icon ws-sheet-close" data-dismiss="modal"
+				aria-label="Fechar janela">
+				<app-icon name="close"></app-icon>
+			</button>
 			<div class="modal-header">
 				<h3 class="modal-title" id="modalNewPhoneNumber">
 					<p>Adicionando telefone</p>
@@ -582,6 +594,10 @@
 <div class="modal fade" id="modalScriptAdd" tabindex="-1" aria-labelledby="modalNewScript" aria-hidden="true">
 	<div class="modal-dialog modal-exlg">
 		<div class="modal-content">
+			<button type="button" class="ws-btn ws-btn--quiet ws-btn--icon ws-sheet-close" data-dismiss="modal"
+				aria-label="Fechar janela">
+				<app-icon name="close"></app-icon>
+			</button>
 			<div class="modal-header">
 				<h3 class="modal-title" id="modalNewScript">
 					<p>Roteiro</p>
@@ -623,6 +639,10 @@
 	aria-hidden="true">
 	<div class="modal-dialog ">
 		<div class="modal-content">
+			<button type="button" class="ws-btn ws-btn--quiet ws-btn--icon ws-sheet-close" data-dismiss="modal"
+				aria-label="Fechar janela">
+				<app-icon name="close"></app-icon>
+			</button>
 			<div class="modal-header">
 				<h3 class="modal-title" id="modalNewImportContact">
 					<p>Importando contatos indicados do(a) {{ parent.name }} </p>
@@ -887,6 +907,10 @@
 <div class="modal fade" id="modalBug" tabindex="-1" aria-labelledby="modalNewBug" aria-hidden="true">
 	<div class="modal-dialog ">
 		<div class="modal-content">
+			<button type="button" class="ws-btn ws-btn--quiet ws-btn--icon ws-sheet-close" data-dismiss="modal"
+				aria-label="Fechar janela">
+				<app-icon name="close"></app-icon>
+			</button>
 			<div class="modal-header">
 				<h3 class="modal-title" id="modalNewBug">
 					<p>

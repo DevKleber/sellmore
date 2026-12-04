@@ -22,6 +22,29 @@ test.describe('Painel no celular', () => {
 		await home.leadForm.expectOpen();
 	});
 
+	test('agenda, resultados e roteiro ficam na barra de abas do rodapé', async ({ home }) => {
+		const mobile = new MobileLayout(home.page);
+		await home.goto();
+
+		expect(await mobile.positionOf(mobile.tabBar)).toBe('fixed');
+		expect(await mobile.gapToBottom(mobile.tabBar)).toBe(0);
+		await expect(mobile.homeTab).toBeVisible();
+
+		await home.openCalendar();
+	});
+
+	test('as janelas ocupam a tela e fecham pelo "X" do alto', async ({ home }) => {
+		const mobile = new MobileLayout(home.page);
+		await home.goto();
+		await home.openResults();
+
+		await expect(mobile.closeSheetButton).toBeVisible();
+		await expect(mobile.footerCloseButton).toBeHidden();
+		await mobile.closeSheetButton.click();
+
+		await home.results.expectClosed();
+	});
+
 	test('a busca fica recolhida e abre pelo ícone do cabeçalho', async ({ home, api }) => {
 		const customer = await api.createCustomer({
 			name: uniqueName('Buscado'),

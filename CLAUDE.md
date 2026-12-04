@@ -49,6 +49,7 @@ docker compose exec web npx ng build   # build de produção, dentro do containe
 - **Base** (botões, campos, modais do Bootstrap, menus do Material, SweetAlert, agenda) em `src/styles.css`.
 - **Ícones**: `<app-icon name="..." [size]="20"></app-icon>` (`src/app/shared/icon/`). O Font Awesome ainda é usado dentro dos modais.
 - **Filtros de status** são pílulas de seleção única ("Todos" ou um status); por trás continuam os cinco campos `boShow*` enviados à API.
+- **Celular**: abaixo de 760px a tela se comporta como aplicativo (barra de abas no rodapé feita com os próprios botões de `.ws-pagehead__actions`, menus do Material em folha) e, abaixo de 550px, os modais ocupam a tela com "X" no alto (`.ws-sheet-close`). Tudo fica no bloco "Celular com cara de aplicativo" no fim de `wiseller-ui.css`; ajuste de celular não pode alterar a versão de computador.
 - Fontes: Inter (texto) e Plus Jakarta Sans (títulos), carregadas do Google Fonts.
 - O modelo que originou o layout está em `tarefas/modelo-painel/`, na pasta acima do repositório.
 
